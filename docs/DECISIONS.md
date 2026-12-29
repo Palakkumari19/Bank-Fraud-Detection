@@ -10,7 +10,7 @@ and investigations are primary. Payment classification is secondary. Retire the
 authorization classifier roadmap. Start graph work with NetworkX. Neither European
 cards nor the Handbook simulator will be the primary data source.
 
-## Awaiting Palak's decision
+## Approved by Palak for Phases 1 and 2
 
 1. Start with seeded single-currency synthetic transfers and separate evaluation
    truth. Later replay IBM Small independently if access, disk and license permit.
@@ -19,8 +19,18 @@ cards nor the Handbook simulator will be the primary data source.
    add PostgreSQL for durable cases before the API. This keeps infrastructure small
    but limits write concurrency. See [design](ARCHITECTURE.md).
 3. Start with completed transfers, account-day ranking and a hypothetical ten
-   reviews per day. Evaluate fraud and AML separately. Agree budget, time windows,
-   target roles and match rules in [evaluation](EVALUATION.md) before generation.
+   reviews per day. Evaluate fraud and AML separately. See [evaluation](EVALUATION.md) for initial matching and time defaults.
 
-These are proposals. No architecture approval, download, implementation or deployment
-is implied. Record accepted choices and rationale here at each phase boundary.
+Palak approved custom generation then independent IBM benchmarking, the modular
+monolith with NetworkX then PostgreSQL and FastAPI, and account/network evaluation
+with configurable daily capacity (default 10). No external acquisition authorized.
+Implementation choices for v1 are INR paise, UTC seconds, one customer per account
+and SQLite export files using the standard library. PostgreSQL remains Phase 6.
+See [contracts](CONTRACTS.md) for defaults and limitations.
+
+## Phase 3 approved
+
+Observable chronological replay and behavioral profiling only. Palak retained
+a configurable seven-day maturity delay for evaluation. Keep maturity entirely
+outside feature generation. Use strict [t-W,t) windows and integer paise moments.
+See [features](FEATURES.md) for scope, assumptions and missingness.

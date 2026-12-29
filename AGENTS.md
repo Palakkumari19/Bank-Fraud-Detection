@@ -26,4 +26,7 @@ Use NetworkX on bounded windows first. Keep truth, actor roles and scenario meta
 outside detector inputs. Test benign lookalikes, ties, duplicates and future invariance.
 Compare components and their combination on account, network, delay, review and
 resource metrics. Explain complexity and failure modes. Read docs/ROADMAP.md for
-phase gates. Proposed infrastructure is pending discussion with Palak.
+phase gates. Follow approved choices in DECISIONS.md.
+Keep simulator logic independent of detectors. Reserve distinct seeds and unseen
+variants for evaluation. Use integer paise for INR and preserve external currency
+semantics. Never expose truth databases, seed or final balances to feature code.

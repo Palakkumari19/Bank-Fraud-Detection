@@ -5,8 +5,37 @@ transfers support that judgment? The proposed system will rank suspicious activi
 for human review using only information available at each decision. A transfer can
 trigger an alert. The investigation concerns the accounts and their network.
 
-**Implemented** — Phase 0 environment and smoke tests only. Scope revised before
-Phase 1. No data acquired, simulator, detector, model, database or service yet.
+**Implemented through Phase 3** — [event contracts and ER diagram](docs/CONTRACTS.md),
+seeded INR simulator, indexed SQLite exports, offline audit and temporal replay. No detector, model,
+PostgreSQL instance or API. See [measured results](docs/SIMULATOR.md).
+
+## Replay and inspect features
+
+Read [feature definitions, assumptions and benchmarks](docs/FEATURES.md).
+Run the small walkthrough independently. For the benchmark use an existing
+simulator directory and a new output filename. Both commands run from the root.
+
+```sh
+PYTHONPATH=src .venv/bin/python notebooks/replay_walkthrough.py
+PYTHONPATH=src .venv/bin/python -m bank_fraud.benchmark data/processed/dev42 artifacts/new-run.jsonl.gz
+```
+
+Replay reads only events.sqlite. Each transaction yields a pre-update sender
+profile and windowed flows for both endpoints. Equal timestamps share history.
+
+## Generate and inspect
+
+After setup, from the repository root use a fresh output directory each time.
+The existing development run is in data/processed/dev42. Inspect it directly with
+the second command by replacing demo with dev42.
+
+```sh
+PYTHONPATH=src .venv/bin/python -m bank_fraud.simulate data/processed/demo --seed 42
+.venv/bin/python notebooks/inspect_run.py data/processed/demo
+```
+
+Only events.sqlite is eligible for later as-of input. The inspection script joins
+private truth for offline auditing. Never feed its output to detection code.
 
 **Proposed MVP** — replay small synthetic histories, detect unusual account activity
 and time-ordered money movement, then inspect ranked alerts and record a case

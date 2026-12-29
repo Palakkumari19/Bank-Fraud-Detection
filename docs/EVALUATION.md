@@ -56,5 +56,21 @@ A positive is a designated target active that day. Use known negatives only.
 
 Publish denominators and mark undefined metrics unavailable. Log search truncation,
 late events, missing history, alert volume and changes in score distributions over
-time. No performance results exist. Synthetic success cannot establish real-world
+time. Only simulator throughput has been measured. No detection results exist. Synthetic success cannot establish real-world
 effectiveness or compliance.
+
+## Phase 1 defaults
+
+Use the first 10% of complete run days for warm-up, next 50% training, next
+20% validation and last 20% test (floor cumulative boundaries). For short runs
+without all periods use smoke checks only. Assume labels mature seven days after
+episode end or negative day close. Exclude pending outcomes at each cutoff.
+Use a separate evaluation seed and reserved variants for a second frozen-policy
+challenge. Do not inspect its outcomes during development. The 10,000-row run
+is development only. Daily K defaults to 10 configurable alerts across both
+tasks, with deterministic account ID tie breaks and separate task reporting.
+
+Phase 3 implements only the maturity calculation in
+[available_at](../src/bank_fraud/maturity.py). Pass delay_days to vary the
+seven-day default. No label reads or maturity filtering occur in replay.
+See [coverage](FEATURES.md) before using sparse short-window ratios.

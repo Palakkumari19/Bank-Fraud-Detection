@@ -3,7 +3,7 @@
 Monitor completed transfers for unusual account behavior and coordinated flows.
 An investigator should be able to reconstruct why a group surfaced, inspect nearby
 activity and record a disposition. No automatic blocking, legal finding or filing.
-All components below are planned.
+The simulator, offline audit and [historical feature replay](FEATURES.md) exist. The monitoring pipeline below is planned. See [v1 contracts and ER diagram](CONTRACTS.md).
 
 ## Processing boundary
 

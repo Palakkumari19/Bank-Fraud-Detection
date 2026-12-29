@@ -26,3 +26,29 @@ including indirect dependencies. A different platform may require different whee
   on the same chronological runs at fixed review capacity, including benign hubs.
 - What limits NetworkX on this machine? Object overhead and branching paths.
   Bound windows and search depth, measure memory and disclose missed coverage.
+
+## Simulator questions
+
+- Why integer paise? Exact debits and credits make conservation testable without
+  rounding tolerances.
+- Does a fixed seed prove generalization? It reproduces a run. Held-out shapes,
+  seeds and independent IBM data test different sources of bias.
+- Why add legitimate rings? A pattern can be innocent. Controls expose the cost
+  of reviewing every occurrence.
+- Can separate files prevent all leakage? No. Future rows, IDs and generation
+  artifacts can still reveal outcomes. Restrict inputs and test temporal invariance.
+- Why measure RSS separately from elapsed time? A fast run may still exhaust
+  memory at larger sizes. Process RSS includes native SQLite allocations.
+
+## Phase 3 questions
+
+- Why can sorting by transaction ID leak information? A stable order cannot prove
+  which tied event was observable first. Freeze state for the second.
+- Why use a Counter instead of a set? Expiring one transfer must preserve peers
+  that still have other active payments.
+- Is replay constant-space? Window queues expire, but distinct lifetime pairs,
+  devices and the largest tied batch can still grow.
+- Why is a null flow share different from zero? Zero inflow with positive outflow
+  has a defined share. No movement has a zero denominator.
+- How would you detect leakage? Append future rows, permute ties, deny truth
+  access and compare the prefix with a simple independent historical scan.

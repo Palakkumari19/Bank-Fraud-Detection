@@ -41,3 +41,54 @@ A graph's degree counts connections. For fan-in count unique senders, so repeate
 edges from one sender add volume without adding peers. Compare snapshots with
 ordered paths in [the engine walkthrough](ARCHITECTURE.md). Work through the
 [scorecard](EVALUATION.md) before selecting any thresholds.
+
+## Inside the simulator
+
+Config is immutable so a run's parameters stay fixed. generate owns a local seeded
+random stream. population assigns activity weights, spending scales and a list of
+saved payees per account. Weighted sampling makes businesses more active on
+average. Lognormal amounts give many small payments and occasional larger ones.
+Only the initial sampling uses floating point. Each posted value is integer paise.
+
+episode creates transfer lists and target sets. A takeover sends to several peers
+after a new-device login. A collection hub forwards 75–99% of receipts to multiple
+destinations. A cycle follows a ring with varying retention. schedule chooses
+random times and gaps. Compact and spread shapes use sizes three and four.
+Reserved size five changes the number of participants or legs. Controls resemble
+moving expenses, merchant settlements and reimbursements. Saved peers or business
+hubs are more likely in controls but can occur in both classes. These probabilities
+are modeling assumptions. No detector thresholds are imported.
+
+Ledger.post checks funds, endpoints, time and integer types. A database insert
+must succeed before two dictionary updates. For amount x, the changes −x and +x
+sum to zero. A duplicate primary key leaves both balances untouched. Example:
+₹500 sent from ₹2,000 to ₹300 leaves ₹1,500 and ₹800.
+
+For A accounts, N transfers, L logins and S scenarios, planning uses O(A+N+L)
+space for fixed-size scenarios. Weighted sampling uses O(log A) per draw.
+Commercial hub selection scans O(A) per applicable scenario. Sorting and indexed
+inserts cost O(N log N + L log L + A log A) overall in addition to sampling and
+O(SA) worst-case hub selection. Balance lookup averages O(1). Before large runs,
+consider caching the business list and merging sorted batches to reduce peak RAM.
+
+## Phase 3 walkthrough
+
+Run `PYTHONPATH=src .venv/bin/python notebooks/replay_walkthrough.py`.
+At second 10 two payments see the same single prior payment of 100 paise.
+Updating between them would introduce a made-up ordering. At second 16 the
+ten-second window contains 500 paise while lifetime spending is 600. The
+payment at second 5 has expired. A deque removes old rows from the front
+while a counter preserves a repeated peer until its final payment expires.
+
+A simple batch reference can scan prior rows for every transfer, costing
+quadratic time. Incremental replay reuses previous work. Efficient batch
+algorithms also exist. The critical constraint in either case is excluding
+current, simultaneous and future observations. Cold starts leave little
+evidence. Always show n and leave undefined statistics missing.
+
+Welford updates a running mean and squared deviations for floating-point data.
+Here paise are integers. Python integers preserve the exact difference nQ−S²
+even for large nearly identical values. Convert only for division and square
+root. This avoids subtracting two rounded floating-point moments. Fixed-width
+database integers could overflow if the same formula were moved into SQL.
+See [feature definitions and costs](FEATURES.md).
