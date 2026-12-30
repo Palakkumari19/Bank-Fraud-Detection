@@ -34,3 +34,12 @@ Observable chronological replay and behavioral profiling only. Palak retained
 a configurable seven-day maturity delay for evaluation. Keep maturity entirely
 outside feature generation. Use strict [t-W,t) windows and integer paise moments.
 See [features](FEATURES.md) for scope, assumptions and missingness.
+
+## Phase 4A · 2026-12-30
+
+Palak approved structural graph work only. Added NetworkX 3.7 in .venv and
+refreshed the verified pins. Maintain three independent directed multigraphs
+for simple window-specific traversal. Historical state stays separate from
+the candidate until all tied transfers have been yielded. Query local measures
+and global algorithms on demand. See [costs and limits](GRAPH_ENGINE.md).
+Phase 4B requires separate approval.

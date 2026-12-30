@@ -70,3 +70,16 @@ counts and five window entries. Git ignores outputs. README checks passed in
 .venv, pip cache disabled, Ruff clean, 17 tests passed in 12.41 s, Notebook
 7.7.0. Markdown local links and git diff --check passed. Stop before Phase 4.
 Sparse short windows and missing login observations remain important limits.
+
+## 2026-12-30 — Phase 4A complete
+
+NetworkX 3.7 was the only change to the verified .venv freeze. Optional rolling
+graphs preserve all 110,000 Phase 3 snapshots by field-by-field comparison with
+the two saved gzip exports. [Graph guide](GRAPH_ENGINE.md) records implementation,
+commands and ranges from 18 fresh processes. Median combined replay was 0.443 s
+for 10k and 3.862 s for 100k. Median peak RSS was 46.94 and 112.81 MiB.
+Benchmark JSONL and graph-walkthrough.png are ignored under artifacts.
+Ran the demo and README checks. pip check passed with cache disabled, Ruff lint
+and format passed, 23 tests passed in 3.55 s, Notebook 7.7.0, local links and
+git diff --check passed. No dataset changes or evaluation seed use.
+Stop before Phase 4B. Detection rules and investigation evidence await approval.

@@ -43,6 +43,11 @@ evaluator exclusive access to truth. Keep ingestion time for replay and delay au
 
 ## Graph engine
 
+Implemented in Phase 4A — [rolling graphs and algorithms](GRAPH_ENGINE.md).
+Replay optionally advances the graphs before yielding candidates and commits
+after all tied candidates resume. Local metrics and traversal run on demand.
+Suspicion rules, alert evidence and cycle detection below remain Phase 4B proposals.
+
 Use a NetworkX MultiDiGraph with accounts as vertices and transfer IDs as edge
 keys. Parallel transfers retain time and value. Keep only active windows in memory.
 Retain isolated account history separately. For V active nodes and E active edges

@@ -126,3 +126,12 @@ time is included in throughput. Account density changes between runs.
 All other fields were defined. These are per-transfer rates, not percentages
 of distinct accounts. Greater density gives more historical observations.
 This comparison does not measure detection quality or isolate scaling effects.
+
+## History confidence after Phase 4A
+
+Keep cold = n < 2 for compatibility. Two payments permit a sample variance
+but provide little evidence of a stable spending distribution. In Phase 5
+evaluate configurable confidence categories such as unseen, sparse, developing
+and established using prior count, elapsed history and active days. Choose
+cutoffs on training/validation data, freeze before testing and report coverage
+and performance by category. No new confidence fields have been introduced.

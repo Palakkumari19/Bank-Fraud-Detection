@@ -74,3 +74,7 @@ Phase 3 implements only the maturity calculation in
 [available_at](../src/bank_fraud/maturity.py). Pass delay_days to vary the
 seven-day default. No label reads or maturity filtering occur in replay.
 See [coverage](FEATURES.md) before using sparse short-window ratios.
+
+Phase 5 should compare reliability by configurable [history confidence](FEATURES.md#history-confidence-after-phase-4a).
+Keep transaction counts and weighted degrees shared with Phase 3 from being
+counted twice or credited as novel graph information in ablations.

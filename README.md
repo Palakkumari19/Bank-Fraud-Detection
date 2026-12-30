@@ -5,9 +5,22 @@ transfers support that judgment? The proposed system will rank suspicious activi
 for human review using only information available at each decision. A transfer can
 trigger an alert. The investigation concerns the accounts and their network.
 
-**Implemented through Phase 3** — [event contracts and ER diagram](docs/CONTRACTS.md),
+**Implemented through Phase 4A** — [event contracts and ER diagram](docs/CONTRACTS.md),
 seeded INR simulator, indexed SQLite exports, offline audit and temporal replay. No detector, model,
 PostgreSQL instance or API. See [measured results](docs/SIMULATOR.md).
+
+## Inspect the historical graph
+
+[Graph engine guide and benchmarks](docs/GRAPH_ENGINE.md) covers the three
+rolling windows, account measures, BFS, DFS, SCCs and bounded chronological paths.
+From the root after setup, render the eight-account example with
+
+```sh
+PYTHONPATH=src .venv/bin/python notebooks/graph_walkthrough.py
+```
+
+Open `artifacts/graph-walkthrough.png` for the two snapshots. Detection and
+investigation evidence remain planned for Phase 4B.
 
 ## Replay and inspect features
 

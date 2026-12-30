@@ -1,6 +1,6 @@
 # Phase plan
 
-Phases 0–3 are complete. Phase 4 awaits approval. Each phase ends with
+Phases 0–4A are complete. Phase 4B awaits approval. Each phase ends with
 Pytest fixtures, README checks, measured evidence where applicable, limitations
 and a review with Palak before advancing.
 
@@ -10,7 +10,8 @@ and a review with Palak before advancing.
 | 1 · Complete | Agree data strategy, event contract, target roles, review budget, split and memory limits | Worked example with expected alerts, tie policy and documented matching defaults |
 | 2 · Complete | Seed small histories, three MVP scenarios and paired benign controls. Separate truth exports | Repeatable hashes, valid balances and endpoints, counts by time and role, no truth in events |
 | 3 · Complete | Stream validated unique SQLite rows, group ties, expire windows and maintain profiles | Hand-calculated counters, cold starts, chunk parity and future invariance |
-| 4 · Detection | Add volume baseline, behavior rules, fan counts, rapid flows and bounded NetworkX cycle search | Positive and reversed-time fixtures, exact transfer evidence, memory and truncation logs |
+| 4A · Complete | Rolling MultiDiGraphs, local measures, iterative traversal and temporal queries | Reconstruction parity, NetworkX checks, eight-account demo and repeated benchmarks |
+| 4B · Detection | Add volume baseline, behavior rules, fan counts, rapid flows and bounded NetworkX cycle search | Positive and reversed-time fixtures, exact transfer evidence, memory and truncation logs |
 | 5 · Evaluation | Group and rank alerts, compare components on validation, freeze MVP policy | Reproducible scorecard including misses, benign controls, delay and review load |
 | 6 · Persistence | PostgreSQL, SQLAlchemy, Alembic, alert revisions and audited cases | Migration tests, idempotent replay, crash recovery and case history |
 | 7 · Local MVP | FastAPI read routes and case actions, minimal React graph and timeline | Trace an alert to transfers and close a case. Benchmark locally and evaluate frozen MVP once on reserved data |

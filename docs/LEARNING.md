@@ -92,3 +92,13 @@ even for large nearly identical values. Convert only for division and square
 root. This avoids subtracting two rounded floating-point moments. Fixed-width
 database integers could overflow if the same formula were moved into SQL.
 See [feature definitions and costs](FEATURES.md).
+
+## Phase 4A · From rows to relationships
+
+Run `PYTHONPATH=src .venv/bin/python notebooks/graph_walkthrough.py`.
+Trace the two A → B transfers separately. At 09:11 they contribute two
+outgoing edges but one peer. BFS reaches D from A even though the C → D
+transfer predates both possible arrivals at C. At 09:15 check why B → C
+survives while A → B disappears. Then trace Kosaraju's reverse pass using
+the [graph guide](GRAPH_ENGINE.md). Remember that cold=false only means
+sample variance can be computed. History confidence remains a later experiment.

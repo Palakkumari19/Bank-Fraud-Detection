@@ -147,7 +147,7 @@ def events(db):
     )
 
 
-def replay(directory: Path, windows=WINDOWS):
+def replay(directory: Path, windows=WINDOWS, *, graphs=None):
     widths = tuple(windows)
     if not widths or any(type(w) is not int or w <= 0 for w in widths):
         raise ValueError("Expected positive integer window widths")
@@ -158,15 +158,17 @@ def replay(directory: Path, windows=WINDOWS):
         sqlite3.connect(path.absolute().as_uri() + "?mode=ro", uri=True)
     ) as db:
         db.execute("BEGIN")
-        yield from snapshots(events(db), sorted(set(widths)))
+        yield from snapshots(events(db), sorted(set(widths)), graphs=graphs)
 
 
-def snapshots(stream, widths):
+def snapshots(stream, widths, *, graphs=None):
     profiles = defaultdict(Profile)
     saved = set()
     windows = {w: Window(w) for w in widths}
     for t, rows in groupby(stream, key=lambda r: r[0]):
         batch = list(rows)
+        if graphs is not None:
+            graphs.advance(t)
         for window in windows.values():
             window.expire(t)
         for _, kind, key, a, b, x in batch:
@@ -187,6 +189,10 @@ def snapshots(stream, widths):
                         for w, win in windows.items()
                     },
                 )
+        if graphs is not None:
+            graphs.commit(
+                (key, a, b, x) for _, kind, key, a, b, x in batch if kind == "transfer"
+            )
         # Successful devices are compared to the set before this whole group.
         successes = defaultdict(set)
         for event in batch:

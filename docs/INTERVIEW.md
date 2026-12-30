@@ -52,3 +52,9 @@ including indirect dependencies. A different platform may require different whee
   has a defined share. No movement has a zero denominator.
 - How would you detect leakage? Append future rows, permute ties, deny truth
   access and compare the prefix with a simple independent historical scan.
+
+## Phase 4A
+
+Practice the [graph questions](GRAPH_ENGINE.md#interview-questions) with the
+eight-account example. Explain why a visited account can be skipped for ordinary
+reachability but must be reconsidered when another route arrives earlier.
